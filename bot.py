@@ -128,10 +128,13 @@ def category_menu(category):
 
 @dp.message(F.sticker)
 async def get_sticker(message: Message):
+    sticker = message.sticker
+
     await message.answer(
-        f"Sticker ID:\n"
-        f"`{message.sticker.file_id}`",
-        parse_mode="Markdown"
+        "✅ Стикер получен!\n\n"
+        f"Тип: {sticker.type}\n"
+        f"Формат: {sticker.format}\n"
+        f"File ID:\n{sticker.file_id}"
     )
 
 
