@@ -123,6 +123,19 @@ def category_menu(category):
 
 
 # =========================
+# ПОЛУЧЕНИЕ STICKER ID
+# =========================
+
+@dp.message(F.sticker)
+async def get_sticker(message: Message):
+    await message.answer(
+        f"Sticker ID:\n"
+        f"`{message.sticker.file_id}`",
+        parse_mode="Markdown"
+    )
+
+
+# =========================
 # START
 # =========================
 
